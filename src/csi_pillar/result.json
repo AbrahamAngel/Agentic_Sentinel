@@ -1,0 +1,30 @@
+{
+  "risk_level": "DANGER",
+  "reasons": [
+    "Heavy smoke detected (0.82)"
+  ],
+  "csi": {
+    "presence": {
+      "label": "no_person",
+      "confidence": 0.0556,
+      "threshold_used": 0.5,
+      "num_blocks_analyzed": 787
+    },
+    "movement": {
+      "label": "stationary",
+      "confidence": 0.4307,
+      "threshold_used": 0.5,
+      "num_blocks_analyzed": 787
+    },
+    "machine_onoff": {
+      "label": "off",
+      "confidence": 0.039,
+      "threshold_used": 0.25,
+      "num_blocks_analyzed": 787
+    }
+  },
+  "vision": {
+    "smoke_confidence": 0.8196,
+    "fire_confidence": 0.5897
+  }
+}

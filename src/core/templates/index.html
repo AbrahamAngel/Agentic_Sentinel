@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agentic Sentinel — Live Monitoring</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <h1>🛰️ Agentic Sentinel</h1>
+    <p class="subtitle">Vision-RF Fusion for Gas-Hazard Inspection</p>
+
+    <details class="info-box">
+      <summary>ℹ️ How this works</summary>
+      <p>This system fuses two independent sensing pillars:</p>
+      <p><strong>WiFi-CSI pillar</strong> — detects human presence, movement, and machine on/off state through walls and occlusion, using channel state information from ordinary WiFi hardware.</p>
+      <p><strong>Vision pillar (YOLO)</strong> — detects smoke and fire from camera images, trained on the D-Fire dataset.</p>
+      <p>A rule-based fusion layer combines both outputs into a single SAFE / CAUTION / DANGER verdict — a hardcoded stand-in for a future learned Risk-Analyzer agent.</p>
+    </details>
+
+    <div class="field">
+      <label for="csiSelect">CSI Recording (WiFi sensing)</label>
+      <select id="csiSelect"></select>
+    </div>
+
+    <div class="field">
+      <label for="imageSelect">Camera Image (test set)</label>
+      <select id="imageSelect"></select>
+    </div>
+
+    <div class="field">
+      <label for="uploadInput">...or upload your own image</label>
+      <input type="file" id="uploadInput" accept="image/*">
+    </div>
+
+    <button id="runBtn" class="run-btn">🚨 Run Inspection</button>
+    <p id="errorMsg" class="error-msg"></p>
+  </aside>
+
+  <main class="main">
+    <div id="emptyState" class="empty-state">
+      <p>Select a CSI recording and an image from the sidebar, then click <strong>Run Inspection</strong> to begin.</p>
+    </div>
+
+    <div id="loadingState" class="loading-state hidden">
+      <div class="spinner"></div>
+      <p>Running fused inspection pipeline...</p>
+    </div>
+
+    <div id="results" class="results hidden">
+      <div id="riskBanner" class="risk-banner">
+        <h1 id="riskText">—</h1>
+      </div>
+
+      <div class="reasons">
+        <h3>Reasoning</h3>
+        <ul id="reasonsList"></ul>
+      </div>
+
+      <h3>CSI Pillar — Presence / Movement / Machine Status</h3>
+      <div class="metrics">
+        <div class="metric-card">
+          <span class="metric-label">Presence</span>
+          <span class="metric-value" id="presenceValue">—</span>
+          <span class="metric-conf" id="presenceConf"></span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label">Movement</span>
+          <span class="metric-value" id="movementValue">—</span>
+          <span class="metric-conf" id="movementConf"></span>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label">Machine Status</span>
+          <span class="metric-value" id="machineValue">—</span>
+          <span class="metric-conf" id="machineConf"></span>
+        </div>
+      </div>
+
+      <h3>Vision Pillar — Gas &amp; Smoke Concentration</h3>
+      <div class="gauges">
+        <div class="gauge-block">
+          <div class="gauge" id="smokeGauge" style="--pct:0;--color:#757575;">
+            <div class="gauge-inner"><span id="smokeValue">0%</span></div>
+          </div>
+          <p>Smoke Concentration</p>
+        </div>
+        <div class="gauge-block">
+          <div class="gauge" id="fireGauge" style="--pct:0;--color:#e65100;">
+            <div class="gauge-inner"><span id="fireValue">0%</span></div>
+          </div>
+          <p>Fire Concentration</p>
+        </div>
+      </div>
+
+      <h3>Camera Feed</h3>
+      <img id="cameraImage" class="camera-image" src="" alt="Camera feed">
+      <p class="timestamp" id="timestamp"></p>
+    </div>
+  </main>
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

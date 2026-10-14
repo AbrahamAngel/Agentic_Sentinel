@@ -1,7 +1,12 @@
+from pathlib import Path
+
 from ultralytics import YOLO
 
 
-MODEL_PATH = r"runs\detect\runs\vision\dfire_fold1\weights\best.pt"
+# Resolve relative to this script's own location, so it works
+# whether you run `python predict.py` from inside src/vision_pillar/
+# or risk_classifier.py launches it from the project root.
+MODEL_PATH = str(Path(__file__).resolve().parent / "weights" / "best.pt")
 
 
 def predict_image(image_path):
@@ -9,7 +14,7 @@ def predict_image(image_path):
 
     results = model.predict(
         source=image_path,
-        device=0,
+        device="cpu",
         conf=0.25,
         verbose=False
     )
