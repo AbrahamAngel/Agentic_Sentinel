@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agentic Sentinel — Inspection Console</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark"></span>
+    <div>
+      <div class="brand-name">AGENTIC SENTINEL</div>
+      <div class="brand-sub">Hazardous-Area Inspection Console</div>
+    </div>
+  </div>
+  <div class="health">
+    <div class="pill" id="pillCsi"><span class="dot"></span>WiFi-CSI models<em id="pillCsiState">STANDBY</em></div>
+    <div class="pill" id="pillVision"><span class="dot"></span>Vision model<em id="pillVisionState">STANDBY</em></div>
+    <div class="pill planned"><span class="dot"></span>Agentic layer<em>PLANNED</em></div>
+  </div>
+  <div class="meta">
+    <div class="meta-site">Site: MC3 Industrial Lab · recorded data</div>
+    <div class="meta-clock" id="clock">--:--:--</div>
+  </div>
+</header>
+
+<div class="alert-bar hidden" id="alertBar"></div>
+
+<div class="layout">
+
+  <aside class="sidebar">
+    <section class="card">
+      <h3 class="card-title">Inspection scenario</h3>
+      <select id="scenarioSelect"></select>
+      <div class="scenario-detail" id="scenarioDetail">
+        <img id="scenarioThumb" alt="Scenario camera frame" class="thumb">
+        <dl>
+          <dt>CSI recording</dt><dd id="detCsi">—</dd>
+          <dt>Camera frame</dt><dd id="detImg">—</dd>
+        </dl>
+      </div>
+      <button id="runBtn" class="btn-primary">Run inspection</button>
+      <label class="toggle"><input type="checkbox" id="autoCycle"><span>Auto-cycle scenarios (every 10 s)</span></label>
+    </section>
+
+    <section class="card">
+      <h3 class="card-title">Verdict rules</h3>
+      <ul class="rules">
+        <li><span class="swatch danger"></span><b>DANGER</b> fire above 60 %, smoke above 70 %, or a still person with smoke above 30 % or fire above 20 %</li>
+        <li><span class="swatch caution"></span><b>CAUTION</b> machine on with nobody present, smoke 30–70 %, or fire 20–60 %</li>
+        <li><span class="swatch safe"></span><b>SAFE</b> none of the above</li>
+      </ul>
+    </section>
+
+    <section class="card grow">
+      <h3 class="card-title">Inspection history</h3>
+      <table class="log" id="historyTable">
+        <thead><tr><th>Time</th><th>Scenario</th><th>Verdict</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+  </aside>
+
+  <main class="main">
+
+    <section class="status-row">
+      <div class="verdict idle" id="verdict">
+        <div class="verdict-label">RISK LEVEL</div>
+        <div class="verdict-level" id="verdictLevel">STANDBY</div>
+        <div class="verdict-sub" id="verdictSub">Awaiting first inspection</div>
+      </div>
+      <div class="kpi"><div class="kpi-label">Presence</div><div class="kpi-value" id="kPresence">—</div><div class="meter"><span id="mPresence"></span></div><div class="kpi-sub" id="sPresence">&nbsp;</div></div>
+      <div class="kpi"><div class="kpi-label">Movement</div><div class="kpi-value" id="kMovement">—</div><div class="meter"><span id="mMovement"></span></div><div class="kpi-sub" id="sMovement">&nbsp;</div></div>
+      <div class="kpi"><div class="kpi-label">Machine</div><div class="kpi-value" id="kMachine">—</div><div class="meter"><span id="mMachine"></span></div><div class="kpi-sub" id="sMachine">&nbsp;</div></div>
+      <div class="kpi"><div class="kpi-label">Smoke</div><div class="kpi-value" id="kSmoke">—</div><div class="meter"><span id="mSmoke"></span></div><div class="kpi-sub" id="sSmoke">&nbsp;</div></div>
+      <div class="kpi"><div class="kpi-label">Fire</div><div class="kpi-value" id="kFire">—</div><div class="meter"><span id="mFire"></span></div><div class="kpi-sub" id="sFire">&nbsp;</div></div>
+    </section>
+
+    <section class="panels">
+      <div class="panel cam">
+        <div class="panel-head"><h3>Camera feed · YOLO detections</h3><span class="tag" id="camTag">—</span></div>
+        <div class="cam-body">
+          <img id="cameraImage" alt="Camera feed with detections" class="hidden">
+          <div class="placeholder" id="camPlaceholder">No frame yet</div>
+        </div>
+        <div class="chips" id="detChips"></div>
+      </div>
+
+      <div class="panel csi">
+        <div class="panel-head"><h3>WiFi CSI · amplitude heatmap</h3><span class="tag" id="csiTag">—</span></div>
+        <div class="canvas-wrap heat"><canvas id="heatCanvas"></canvas></div>
+        <div class="mini-row">
+          <div class="mini"><div class="mini-title">Mean amplitude</div><div class="canvas-wrap"><canvas id="ampCanvas"></canvas></div></div>
+          <div class="mini"><div class="mini-title">Cleaned phase (centre subcarrier)</div><div class="canvas-wrap"><canvas id="phaseCanvas"></canvas></div></div>
+          <div class="mini"><div class="mini-title">Motion energy per block</div><div class="canvas-wrap"><canvas id="blockCanvas"></canvas></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="bottom">
+      <div class="panel">
+        <div class="panel-head"><h3>Reasoning</h3></div>
+        <ul class="reasons" id="reasonsList"><li class="muted">No inspection run yet.</li></ul>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h3>Detections</h3></div>
+        <table class="log" id="detTable">
+          <thead><tr><th>Class</th><th>Confidence</th><th>Box (x1, y1, x2, y2)</th></tr></thead>
+          <tbody><tr><td colspan="3" class="muted">—</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="foot">
+      Demo scenarios pair a WiFi CSI recording with a camera image taken from separate datasets; the pipeline and models are real and run on this machine. Localhost only.
+      <span id="elapsed"></span>
+    </footer>
+  </main>
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
