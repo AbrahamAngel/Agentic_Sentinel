@@ -19,3 +19,13 @@ weights/
 
 # YOLO model weights
 *.pt
+
+# Phase-II
+*.h5
+*.mat
+.env
+src/data_collection/recordings/
+src/data_collection/data/
+src/sim/logs/
+src/agent/logs/
+mission_log*.json
