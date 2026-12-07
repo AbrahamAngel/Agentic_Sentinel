@@ -21,7 +21,7 @@ An edge-AI rescue rover that senses a hazardous structure using Wi-Fi Channel St
    venv\Scripts\activate        (Windows)
 4. Install packages:
    pip install -r requirements.txt
-5. Download the models and data from the shared Google Drive folder (link: ADD LINK) and place them:
+5. Download the models and data from the shared Google Drive folder (link: https://drive.google.com/drive/folders/1Aln4ynJmHkAPcYQ7Nmumb8jMPKNL54ha?usp=drive_link) and place them:
    - CSI models (final_model_presence_FINAL.keras, final_model_movement_FINAL.keras, final_model_machine_onoff_FINAL.keras) in: src/csi_pillar/
    - YOLO weights (best.pt) in: src/vision_pillar/weights/
    - Scenario .mat files in: src/csi_pillar/data/mc3/
