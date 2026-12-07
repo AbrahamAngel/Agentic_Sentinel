@@ -1,0 +1,107 @@
+[
+  {
+    "id": "S01",
+    "label": "S01 \u00b7 Person present, moving \u00b7 machine off \u00b7 scene clear",
+    "csi_file": "MC3_01A_1_E_#_#_#_#_01.mat",
+    "image_file": "room_clear.jpg",
+    "build_time_verdict": "SAFE"
+  },
+  {
+    "id": "S02",
+    "label": "S02 \u00b7 Person present, stationary \u00b7 machine on \u00b7 scene clear",
+    "csi_file": "MC3_03A_1_PCMAR_ijqr_#_579_R_01.mat",
+    "image_file": "img4.jpg",
+    "build_time_verdict": "SAFE"
+  },
+  {
+    "id": "S03",
+    "label": "S03 \u00b7 Person present, stationary \u00b7 machine on \u00b7 scene clear",
+    "csi_file": "MC3_03A_2_PCMAR_ijqr_#_579_R_01.mat",
+    "image_file": "AoF07204.jpg",
+    "build_time_verdict": "SAFE"
+  },
+  {
+    "id": "S04",
+    "label": "S04 \u00b7 Person present, moving \u00b7 machine off \u00b7 scene clear",
+    "csi_file": "MC3_05A_3_PC_s_#_#_#_01.mat",
+    "image_file": "WEB10261.jpg",
+    "build_time_verdict": "SAFE"
+  },
+  {
+    "id": "S05",
+    "label": "S05 \u00b7 Person present, moving \u00b7 machine on \u00b7 scene clear",
+    "csi_file": "MC3_03A_3_PCMAR_q_#_59_R_02.mat",
+    "image_file": "PublicDataset01222.jpg",
+    "build_time_verdict": "SAFE"
+  },
+  {
+    "id": "S06",
+    "label": "S06 \u00b7 Person present, moving \u00b7 machine on \u00b7 smoke visible",
+    "csi_file": "MC3_03A_3_PCMAR_q_#_59_R_02.mat",
+    "image_file": "AoF08061.jpg",
+    "build_time_verdict": "CAUTION"
+  },
+  {
+    "id": "S07",
+    "label": "S07 \u00b7 Nobody present \u00b7 machine on \u00b7 scene clear",
+    "csi_file": "MC3_01A_1_MAR_#_#_5_O_01.mat",
+    "image_file": "img3.jpg",
+    "build_time_verdict": "CAUTION"
+  },
+  {
+    "id": "S08",
+    "label": "S08 \u00b7 Person present, moving \u00b7 machine off \u00b7 fire visible",
+    "csi_file": "MC3_04A_1_PC_ikl_#_#_#_01.mat",
+    "image_file": "WEB10520.jpg",
+    "build_time_verdict": "CAUTION"
+  },
+  {
+    "id": "S09",
+    "label": "S09 \u00b7 Nobody present \u00b7 machine on \u00b7 scene clear",
+    "csi_file": "MC3_02A_1_MAR_#_#_57_R_02.mat",
+    "image_file": "WEB09974.jpg",
+    "build_time_verdict": "CAUTION"
+  },
+  {
+    "id": "S10",
+    "label": "S10 \u00b7 Nobody present \u00b7 machine on \u00b7 scene clear",
+    "csi_file": "MC3_01A_2_MAR_#_#_5_O_02.mat",
+    "image_file": "WEB10175.jpg",
+    "build_time_verdict": "CAUTION"
+  },
+  {
+    "id": "S11",
+    "label": "S11 \u00b7 Person present, stationary \u00b7 machine on \u00b7 fire visible",
+    "csi_file": "MC3_03A_1_PCMAR_ijqr_#_579_R_01.mat",
+    "image_file": "WEB10892.jpg",
+    "build_time_verdict": "DANGER"
+  },
+  {
+    "id": "S12",
+    "label": "S12 \u00b7 Person present, stationary \u00b7 machine off \u00b7 fire visible",
+    "csi_file": "MC3_01A_1_PC_ik_#_#_#_01.mat",
+    "image_file": "WEB10520.jpg",
+    "build_time_verdict": "DANGER"
+  },
+  {
+    "id": "S13",
+    "label": "S13 \u00b7 Person present, stationary \u00b7 machine on \u00b7 smoke visible",
+    "csi_file": "MC3_02A_1_PCMAR_j_#_5_R_01.mat",
+    "image_file": "img2.jpg",
+    "build_time_verdict": "DANGER"
+  },
+  {
+    "id": "S14",
+    "label": "S14 \u00b7 Person present, moving \u00b7 machine off \u00b7 fire visible",
+    "csi_file": "MC3_04A_1_PC_ikl_#_#_#_01.mat",
+    "image_file": "img1.jpg",
+    "build_time_verdict": "DANGER"
+  },
+  {
+    "id": "S15",
+    "label": "S15 \u00b7 Person present, stationary \u00b7 machine on \u00b7 fire visible",
+    "csi_file": "MC3_05A_3_PCMAR_jl_#_57_R_01.mat",
+    "image_file": "WEB10520.jpg",
+    "build_time_verdict": "DANGER"
+  }
+]
